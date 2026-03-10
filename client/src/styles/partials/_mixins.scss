@@ -1,0 +1,28 @@
+@use './variables' as *;
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  }
+}
+
+@mixin panel {
+  background: rgba(255, 253, 247, 0.96);
+  border: 1px solid $color-line;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-panel;
+}

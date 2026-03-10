@@ -1,0 +1,273 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.assignment-card,
+.panel,
+.workspace-header__content {
+  @include panel;
+  min-width: 0;
+}
+
+.assignment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+}
+
+.assignment-card__title,
+.panel__title,
+.sample-table__title,
+.hint-box__title {
+  margin: 0;
+  font-family: $font-display;
+}
+
+.assignment-card__brief,
+.assignment-card__description,
+.panel__body,
+.panel__meta,
+.sample-table__schema,
+.hint-box__content {
+  margin: 0;
+  color: $color-muted;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease;
+}
+
+.button:hover {
+  filter: brightness(0.98);
+}
+
+.button--primary {
+  background: $color-accent;
+  color: white;
+}
+
+.button--secondary {
+  background: $color-ink;
+  color: white;
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: $color-line;
+  color: $color-ink;
+}
+
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.difficulty-badge--easy {
+  background: rgba(45, 125, 98, 0.12);
+  color: $color-success;
+}
+
+.difficulty-badge--medium {
+  background: rgba(198, 107, 61, 0.12);
+  color: $color-accent-deep;
+}
+
+.difficulty-badge--hard {
+  background: rgba(162, 60, 52, 0.12);
+  color: $color-danger;
+}
+
+.workspace-header__content,
+.panel {
+  padding: 1rem;
+
+  @include respond(lg) {
+    padding: 1.4rem;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.panel--question {
+  gap: 0.75rem;
+}
+
+.question-brief {
+  display: grid;
+  gap: 1rem;
+
+  @include respond(lg) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 0.95fr);
+    align-items: start;
+  }
+}
+
+.question-brief__main,
+.question-brief__requirements {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.question-brief__label {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-accent-deep;
+}
+
+.panel__header,
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panel__header {
+  align-items: flex-start;
+}
+
+@media (max-width: 640px) {
+  .panel__header,
+  .editor-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panel__meta {
+    font-size: 0.92rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+.requirement-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.requirement-list__item {
+  margin-bottom: 0.45rem;
+}
+
+.sample-viewer,
+.query-editor,
+.hint-box,
+.result-table,
+.sample-table__scroll {
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: white;
+  min-width: 0;
+}
+
+.sample-viewer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  max-height: 30rem;
+  overflow: auto;
+}
+
+.sample-table {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.sample-table__header,
+.hint-box {
+  padding: 0.8rem;
+}
+
+.sample-table__scroll,
+.result-table {
+  overflow: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sample-table th,
+.sample-table td,
+.result-table th,
+.result-table td {
+  padding: 0.7rem;
+  border-bottom: 1px solid #eee3d4;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.query-editor {
+  overflow: hidden;
+}
+
+.query-editor__fallback {
+  width: 100%;
+  min-height: 260px;
+  padding: 1rem;
+  border: 0;
+  background: white;
+  resize: vertical;
+}
+
+.hint-box__content {
+  white-space: pre-wrap;
+}
+
+.empty-state,
+.result-error,
+.result-status {
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: rgba(255, 253, 247, 0.96);
+  padding: 1rem;
+  color: $color-muted;
+}
+
+.empty-state--error,
+.result-error {
+  color: $color-danger;
+}
+
+.result-status--correct {
+  color: $color-success;
+}
+
+.result-status--pending {
+  color: $color-accent-deep;
+}
+
+.panel--results .result-table {
+  max-height: 26rem;
+}
+
+@media (max-width: 640px) {
+  .workspace-header__title {
+    font-size: clamp(1.9rem, 9vw, 2.7rem);
+  }
+
+  .sample-viewer {
+    max-height: none;
+  }
+
+  .panel--results .result-table {
+    max-height: 20rem;
+  }
+}
